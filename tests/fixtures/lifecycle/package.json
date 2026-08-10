@@ -8,6 +8,7 @@
   "scripts": {
     "prepack": "node -e \"require('fs').writeFileSync(require('path').join(__dirname,'prepack-sentinel.txt'),'prepack')\"",
     "prepare": "node -e \"require('fs').writeFileSync(require('path').join(__dirname,'prepare-sentinel.txt'),'prepare')\"",
+    "postpack": "node -e \"require('fs').writeFileSync(require('path').join(__dirname,'postpack-sentinel.txt'),'postpack')\"",
     "postinstall": "node -e \"require('fs').writeFileSync(require('path').join(__dirname,'postinstall-sentinel.txt'),'postinstall')\""
   }
 }

@@ -129,6 +129,7 @@ describe("lifecycle script safety", () => {
           scripts: {
             prepack: "node -e \"require('fs').writeFileSync(require('path').join(process.cwd(),'PREPACK_RAN.txt'),'sentinel')\"",
             prepare: "node -e \"require('fs').writeFileSync(require('path').join(process.cwd(),'PREPARE_RAN.txt'),'sentinel')\"",
+            postpack: "node -e \"require('fs').writeFileSync(require('path').join(process.cwd(),'POSTPACK_RAN.txt'),'sentinel')\"",
           },
           license: "MIT",
         }),
@@ -144,11 +145,13 @@ describe("lifecycle script safety", () => {
       // Verify no sentinel file was created
       expect(existsSync(join(fixtureDir, "PREPACK_RAN.txt"))).toBe(false);
       expect(existsSync(join(fixtureDir, "PREPARE_RAN.txt"))).toBe(false);
+      expect(existsSync(join(fixtureDir, "POSTPACK_RAN.txt"))).toBe(false);
 
       // Verify the packed files do NOT contain the sentinel
       const filePaths = packResult.files.map((f) => f.path);
       expect(filePaths).not.toContain("PREPACK_RAN.txt");
       expect(filePaths).not.toContain("PREPARE_RAN.txt");
+      expect(filePaths).not.toContain("POSTPACK_RAN.txt");
     } finally {
       if (existsSync(fixtureDir)) {
         rmSync(fixtureDir, { recursive: true, force: true });

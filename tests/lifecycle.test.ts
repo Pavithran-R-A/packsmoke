@@ -32,17 +32,20 @@ describe("lifecycle script safety", () => {
   const fixtureDir = join(FIXTURES, "lifecycle");
   const sentinelPrepack = join(fixtureDir, "prepack-sentinel.txt");
   const sentinelPrepare = join(fixtureDir, "prepare-sentinel.txt");
+  const sentinelPostpack = join(fixtureDir, "postpack-sentinel.txt");
   const sentinelPostinstall = join(fixtureDir, "postinstall-sentinel.txt");
 
   beforeAll(() => {
     if (existsSync(sentinelPrepack)) rmSync(sentinelPrepack);
     if (existsSync(sentinelPrepare)) rmSync(sentinelPrepare);
+    if (existsSync(sentinelPostpack)) rmSync(sentinelPostpack);
     if (existsSync(sentinelPostinstall)) rmSync(sentinelPostinstall);
   });
 
   afterAll(() => {
     if (existsSync(sentinelPrepack)) rmSync(sentinelPrepack);
     if (existsSync(sentinelPrepare)) rmSync(sentinelPrepare);
+    if (existsSync(sentinelPostpack)) rmSync(sentinelPostpack);
     if (existsSync(sentinelPostinstall)) rmSync(sentinelPostinstall);
   });
 
@@ -56,6 +59,12 @@ describe("lifecycle script safety", () => {
     const packDest = makeTemp("lifecycle-pack-prepare");
     runNpmPack(fixtureDir, packDest);
     expect(existsSync(sentinelPrepare)).toBe(false);
+  });
+
+  it("postpack sentinel is NOT created during npm pack --ignore-scripts", () => {
+    const packDest = makeTemp("lifecycle-pack-postpack");
+    runNpmPack(fixtureDir, packDest);
+    expect(existsSync(sentinelPostpack)).toBe(false);
   });
 
   it("postinstall sentinel is NOT created during consumer install --ignore-scripts", () => {
