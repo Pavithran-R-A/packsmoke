@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability
+    url: https://github.com/Pavithran-R-A/packsmoke/blob/main/SECURITY.md
+    about: Report security vulnerabilities privately. Do not open a public issue.
+  - name: Documentation
+    url: https://github.com/Pavithran-R-A/packsmoke#readme
+    about: Read the documentation
+  - name: Contributing
+    url: https://github.com/Pavithran-R-A/packsmoke/blob/main/CONTRIBUTING.md
+    about: Learn how to contribute
