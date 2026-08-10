@@ -135,7 +135,7 @@ describe("integration: file-dependency fixture", () => {
 });
 
 describe("integration: sensitive-file fixture", () => {
-  it("detects .env in packed files", () => {
+  it("detects secret.pem in packed files", () => {
     const targetDir = join(FIXTURES, "sensitive-file");
     const packDest = makeTempDir("pack-sensitive-");
 
@@ -143,8 +143,8 @@ describe("integration: sensitive-file fixture", () => {
     const tarballInfo = buildTarballInfo(packResult);
 
     const sensitiveChecks = validateSensitiveFiles(tarballInfo.files);
-    const envCheck = sensitiveChecks.find((r) => r.status === "fail");
-    expect(envCheck).toBeDefined();
+    const pemCheck = sensitiveChecks.find((r) => r.status === "fail");
+    expect(pemCheck).toBeDefined();
   });
 });
 

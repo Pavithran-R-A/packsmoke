@@ -4,6 +4,6 @@
   "description": "Fixture with sensitive files that should not be packed",
   "type": "module",
   "main": "./index.js",
-  "files": ["index.js", ".env"],
+  "files": ["index.js", "secret.pem"],
   "license": "MIT"
 }
