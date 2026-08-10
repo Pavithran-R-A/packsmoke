@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="mark-title mark-desc">
+  <title id="mark-title">PackSmoke mark</title>
+  <description id="mark-desc">A minimal package cube with a smoke trail rising into a checkmark</description>
+  <rect width="64" height="64" rx="12" fill="#1a1a1a"/>
+  <!-- package cube -->
+  <rect x="16" y="28" width="32" height="24" rx="2" fill="none" stroke="#e0e0e0" stroke-width="2.5"/>
+  <line x1="16" y1="38" x2="48" y2="38" stroke="#e0e0e0" stroke-width="2"/>
+  <line x1="32" y1="28" x2="32" y2="52" stroke="#e0e0e0" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.5"/>
+  <!-- smoke trail resolving into checkmark -->
+  <path d="M 32 28 C 30 22, 26 18, 28 12 C 30 8, 36 10, 34 16 C 32 20, 38 14, 40 10" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- checkmark at smoke tip -->
+  <path d="M 36 11 L 39 14 L 44 8" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

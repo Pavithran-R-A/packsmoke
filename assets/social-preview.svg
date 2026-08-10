@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-labelledby="social-title social-desc">
+  <title id="social-title">PackSmoke</title>
+  <description id="social-desc">Test the npm package users will actually install, not just the code in your repository.</description>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111111"/>
+      <stop offset="100%" stop-color="#1a1a1a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <!-- mark (scaled up) -->
+  <g transform="translate(100, 200) scale(5.5)">
+    <rect x="16" y="28" width="32" height="24" rx="2" fill="none" stroke="#e0e0e0" stroke-width="2.5"/>
+    <line x1="16" y1="38" x2="48" y2="38" stroke="#e0e0e0" stroke-width="2"/>
+    <line x1="32" y1="28" x2="32" y2="52" stroke="#e0e0e0" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.5"/>
+    <path d="M 32 28 C 30 22, 26 18, 28 12 C 30 8, 36 10, 34 16 C 32 20, 38 14, 40 10" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 36 11 L 39 14 L 44 8" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- title -->
+  <text x="480" y="280" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="72" font-weight="700" fill="#ffffff" letter-spacing="-1">PackSmoke</text>
+  <!-- tagline -->
+  <text x="480" y="350" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="26" fill="#a0a0a0">
+    <tspan x="480" dy="0">Test the npm package users will actually install,</tspan>
+    <tspan x="480" dy="38">not just the code in your repository.</tspan>
+  </text>
+  <!-- supporting line -->
+  <text x="480" y="460" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#666666" letter-spacing="2">npm artifact smoke testing</text>
+</svg>
