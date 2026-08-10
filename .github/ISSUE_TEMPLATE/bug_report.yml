@@ -11,7 +11,7 @@ body:
     id: version
     attributes:
       label: PackSmoke version
-      description: Output of `npx packsmoke --version` or `packsmoke --version`
+      description: "Version of PackSmoke you used. If using npx, include the exact package spec when known, for example `packsmoke@0.1.0`."
       placeholder: "0.1.0"
     validations:
       required: true
