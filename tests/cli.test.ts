@@ -1,6 +1,10 @@
-import { describe, it, expect } from "vitest";
-import { runCli, FIXTURES } from "./cli-helpers.js";
+import { describe, it, expect, afterAll } from "vitest";
+import { runCli, FIXTURES, CLI } from "./cli-helpers.js";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import { spawnSync } from "node:child_process";
+import { mkdirSync, writeFileSync, rmSync, existsSync } from "node:fs";
+import { tmpdir } from "node:os";
 
 describe("CLI argument parsing", () => {
   it("accepts packsmoke .", () => {
@@ -152,5 +156,116 @@ describe("CLI parsing attack cases", () => {
   it("extra positional argument exits 2", () => {
     const result = runCli([join(FIXTURES, "good-cli"), join(FIXTURES, "missing-bin")]);
     expect(result.status).toBe(2);
+  });
+});
+
+describe("npm version guard: integration", () => {
+  const fakeDirs: string[] = [];
+
+  afterAll(() => {
+    for (const dir of fakeDirs) {
+      if (existsSync(dir)) rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("exits 2 when npm version is < 11 and does NOT attempt pack", () => {
+    const fakeDir = join(
+      tmpdir(),
+      `fake-npm10-cli-${Math.random().toString(36).slice(2)}`,
+    );
+    mkdirSync(fakeDir, { recursive: true });
+    fakeDirs.push(fakeDir);
+
+    const fakeCli = join(fakeDir, "npm-cli.js");
+    const sentinelFile = join(fakeDir, "PACK_ATTEMPTED.txt");
+
+    writeFileSync(
+      fakeCli,
+      `#!/usr/bin/env node
+const args = process.argv.slice(2);
+if (args.includes("--version")) {
+  process.stdout.write("10.9.4\\n");
+  process.exit(0);
+}
+if (args.includes("pack")) {
+  require("fs").writeFileSync(${JSON.stringify(sentinelFile)}, "yes");
+}
+process.exit(0);
+`,
+    );
+
+    const wrapper = join(fakeDir, "wrapper.mjs");
+    const cliUrl = pathToFileURL(CLI).href;
+    const fixture = join(FIXTURES, "good-cli");
+    writeFileSync(
+      wrapper,
+      `import { pathToFileURL } from "node:url";
+process.env.npm_execpath = ${JSON.stringify(fakeCli)};
+process.argv = ["node", "cli.js", ${JSON.stringify(fixture)}, "--json"];
+await import(${JSON.stringify(cliUrl)});
+`,
+    );
+
+    const result = spawnSync("node", [wrapper], {
+      encoding: "utf-8",
+      stdio: ["pipe", "pipe", "pipe"],
+    });
+
+    expect(result.status).toBe(2);
+
+    const parsed = JSON.parse(result.stdout);
+    const npmCheck = parsed.checks?.find(
+      (c: { id: string }) => c.id === "npm.version",
+    );
+    expect(npmCheck).toBeDefined();
+    expect(npmCheck.status).toBe("fail");
+    expect(npmCheck.message).toContain("npm >=11");
+
+    // Pack must NOT have been attempted
+    expect(existsSync(sentinelFile)).toBe(false);
+  });
+
+  it("exits 2 with clean JSON when npm is too old", () => {
+    const fakeDir = join(
+      tmpdir(),
+      `fake-npm10-json-${Math.random().toString(36).slice(2)}`,
+    );
+    mkdirSync(fakeDir, { recursive: true });
+    fakeDirs.push(fakeDir);
+
+    const fakeCli = join(fakeDir, "npm-cli.js");
+    writeFileSync(
+      fakeCli,
+      `#!/usr/bin/env node
+process.stdout.write("10.0.0\\n");
+process.exit(0);
+`,
+    );
+
+    const wrapper = join(fakeDir, "wrapper.mjs");
+    const cliUrl = pathToFileURL(CLI).href;
+    const fixture = join(FIXTURES, "good-cli");
+    writeFileSync(
+      wrapper,
+      `import { pathToFileURL } from "node:url";
+process.env.npm_execpath = ${JSON.stringify(fakeCli)};
+process.argv = ["node", "cli.js", ${JSON.stringify(fixture)}, "--json"];
+await import(${JSON.stringify(cliUrl)});
+`,
+    );
+
+    const result = spawnSync("node", [wrapper], {
+      encoding: "utf-8",
+      stdio: ["pipe", "pipe", "pipe"],
+    });
+
+    expect(result.status).toBe(2);
+    const parsed = JSON.parse(result.stdout);
+    const npmCheck = parsed.checks?.find(
+      (c: { id: string }) => c.id === "npm.version",
+    );
+    expect(npmCheck).toBeDefined();
+    expect(npmCheck.status).toBe("fail");
+    expect(npmCheck.message).toContain("npm >=11");
   });
 });

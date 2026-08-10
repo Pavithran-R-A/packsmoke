@@ -29,6 +29,7 @@ npm test
 - ESM only
 - No runtime dependencies (devDependencies only)
 - Node.js >= 22
+- npm >= 11
 
 ## Testing
 

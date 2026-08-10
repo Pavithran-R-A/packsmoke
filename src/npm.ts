@@ -145,3 +145,53 @@ export function execNpm(
     "Unable to locate the npm CLI. Ensure npm is installed with Node.js and available to PackSmoke.",
   );
 }
+
+export const REQUIRED_NPM_MAJOR = 11;
+
+export function parseNpmMajor(versionOutput: string): number | null {
+  const trimmed = versionOutput.trim();
+  if (trimmed === "") return null;
+  const match = trimmed.match(/^(\d+)\./);
+  if (!match) return null;
+  const major = Number(match[1]);
+  if (!Number.isFinite(major) || major < 0) return null;
+  return major;
+}
+
+export interface NpmVersionCheck {
+  ok: boolean;
+  major: number | null;
+  raw: string;
+  error?: string;
+}
+
+export function checkNpmVersion(): NpmVersionCheck {
+  const result = execNpm(["--version"], process.cwd(), 10_000);
+  if (result.status !== 0) {
+    return {
+      ok: false,
+      major: null,
+      raw: result.stdout.trim(),
+      error: `Failed to determine npm version (exit ${result.status})`,
+    };
+  }
+  const raw = result.stdout.trim();
+  const major = parseNpmMajor(raw);
+  if (major === null) {
+    return {
+      ok: false,
+      major: null,
+      raw,
+      error: `Unable to parse npm version from: ${raw}`,
+    };
+  }
+  if (major < REQUIRED_NPM_MAJOR) {
+    return {
+      ok: false,
+      major,
+      raw,
+      error: `PackSmoke requires npm >=${REQUIRED_NPM_MAJOR}. npm ${major} cannot reliably suppress npm pack lifecycle scripts. Upgrade npm and try again.`,
+    };
+  }
+  return { ok: true, major, raw };
+}

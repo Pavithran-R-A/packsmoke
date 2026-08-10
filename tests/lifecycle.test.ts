@@ -30,26 +30,35 @@ function makeTemp(prefix: string): string {
 
 describe("lifecycle script safety", () => {
   const fixtureDir = join(FIXTURES, "lifecycle");
-  const sentinelPre = join(fixtureDir, "prepack-sentinel.txt");
-  const sentinelPost = join(fixtureDir, "postinstall-sentinel.txt");
+  const sentinelPrepack = join(fixtureDir, "prepack-sentinel.txt");
+  const sentinelPrepare = join(fixtureDir, "prepare-sentinel.txt");
+  const sentinelPostinstall = join(fixtureDir, "postinstall-sentinel.txt");
 
   beforeAll(() => {
-    if (existsSync(sentinelPre)) rmSync(sentinelPre);
-    if (existsSync(sentinelPost)) rmSync(sentinelPost);
+    if (existsSync(sentinelPrepack)) rmSync(sentinelPrepack);
+    if (existsSync(sentinelPrepare)) rmSync(sentinelPrepare);
+    if (existsSync(sentinelPostinstall)) rmSync(sentinelPostinstall);
   });
 
   afterAll(() => {
-    if (existsSync(sentinelPre)) rmSync(sentinelPre);
-    if (existsSync(sentinelPost)) rmSync(sentinelPost);
+    if (existsSync(sentinelPrepack)) rmSync(sentinelPrepack);
+    if (existsSync(sentinelPrepare)) rmSync(sentinelPrepare);
+    if (existsSync(sentinelPostinstall)) rmSync(sentinelPostinstall);
   });
 
-  it("prepack sentinel is NOT created during npm pack --ignore-scripts", async () => {
+  it("prepack sentinel is NOT created during npm pack --ignore-scripts", () => {
     const packDest = makeTemp("lifecycle-pack");
     runNpmPack(fixtureDir, packDest);
-    expect(existsSync(sentinelPre)).toBe(false);
+    expect(existsSync(sentinelPrepack)).toBe(false);
   });
 
-  it("postinstall sentinel is NOT created during consumer install --ignore-scripts", async () => {
+  it("prepare sentinel is NOT created during npm pack --ignore-scripts", () => {
+    const packDest = makeTemp("lifecycle-pack-prepare");
+    runNpmPack(fixtureDir, packDest);
+    expect(existsSync(sentinelPrepare)).toBe(false);
+  });
+
+  it("postinstall sentinel is NOT created during consumer install --ignore-scripts", () => {
     const packDest = makeTemp("lifecycle-pack2");
     const packResult = runNpmPack(fixtureDir, packDest);
     const tarballPath = join(packDest, basename(packResult.filename));
@@ -81,6 +90,6 @@ describe("lifecycle script safety", () => {
       consumerDir,
     );
 
-    expect(existsSync(sentinelPost)).toBe(false);
+    expect(existsSync(sentinelPostinstall)).toBe(false);
   });
 });

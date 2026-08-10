@@ -10,6 +10,7 @@ import { installTarball, validateInstall } from "./install.js";
 import { buildSummary, formatJson, formatPretty } from "./reporter.js";
 import { createTempDir, cleanupPath } from "./temp.js";
 import { existsSync } from "node:fs";
+import { checkNpmVersion } from "./npm.js";
 
 function check(
   id: string,
@@ -57,6 +58,20 @@ export function runSmoke(options: SmokeOptions): SmokeResult {
         `loaded ${manifest.name}@${manifest.version}`,
       ),
     );
+
+    // 1b. Verify npm version >= 11
+    const npmVersion = checkNpmVersion();
+    if (!npmVersion.ok) {
+      checks.push(
+        check(
+          "npm.version",
+          "ENVIRONMENT",
+          "fail",
+          npmVersion.error!,
+        ),
+      );
+      return { ...buildResult(manifest, checks), configError: true };
+    }
 
     // 2. Pack
     let packResult;

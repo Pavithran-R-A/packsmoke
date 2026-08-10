@@ -24,3 +24,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - npm CLI resolution via `npm_execpath`, bundled `npm-cli.js`, or POSIX fallback
 - Windows-safe subprocess handling (no `.cmd` fallback)
 - Cross-platform `clean` script for deterministic builds
+- npm >= 11 runtime requirement with fail-closed version guard
+- Lifecycle script safety tests (prepack, prepare, postinstall)

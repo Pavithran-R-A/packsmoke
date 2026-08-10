@@ -6,7 +6,8 @@
   "main": "./dist/index.js",
   "license": "MIT",
   "scripts": {
-    "prepack": "echo prepack sentinel > prepack-sentinel.txt",
-    "postinstall": "echo install sentinel > postinstall-sentinel.txt"
+    "prepack": "node -e \"require('fs').writeFileSync(require('path').join(__dirname,'prepack-sentinel.txt'),'prepack')\"",
+    "prepare": "node -e \"require('fs').writeFileSync(require('path').join(__dirname,'prepare-sentinel.txt'),'prepare')\"",
+    "postinstall": "node -e \"require('fs').writeFileSync(require('path').join(__dirname,'postinstall-sentinel.txt'),'postinstall')\""
   }
 }

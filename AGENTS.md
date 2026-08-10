@@ -26,6 +26,7 @@ src/
 ## Key Design Decisions
 
 - **No runtime dependencies** — only Node.js built-ins
+- **npm >= 11 required** — npm 10 does not reliably suppress lifecycle scripts during `npm pack --ignore-scripts`. PackSmoke fails closed when npm < 11 is detected.
 - **Lifecycle scripts disabled** — `npm pack --ignore-scripts` and `npm install --ignore-scripts`
 - **No shell — direct npm invocation** — `src/npm.ts` resolves npm-cli.js relative to `process.execPath` and runs `node <npm-cli.js> ...` with `shell: false`. This avoids `DEP0190` deprecation (Node >=22), avoids shell quoting vulnerabilities, and works on Windows, Linux, and macOS without `shell: true`.
 - **Normalized paths** — all packed file paths use forward slashes

@@ -18,6 +18,13 @@ It does this by:
 
 ## Quick Start
 
+### Requirements
+
+- Node.js >= 22
+- npm >= 11
+
+PackSmoke requires npm >= 11 because npm 10 does not reliably suppress lifecycle scripts during `npm pack --ignore-scripts`. PackSmoke fails closed when it detects an older npm version.
+
 ```bash
 npm install -g packsmoke
 
@@ -139,6 +146,10 @@ Result: PASSED
 
 ## Safety Model
 
+### Requirements: npm >= 11
+
+PackSmoke requires npm >= 11 at runtime. npm 10 does not reliably suppress lifecycle scripts (including `prepare`) during `npm pack --ignore-scripts`. PackSmoke checks the npm version before packing and exits with code 2 if npm < 11 is detected.
+
 ### Lifecycle Scripts Disabled
 
 PackSmoke runs `npm pack --ignore-scripts` and `npm install --ignore-scripts`. This means:
@@ -193,13 +204,15 @@ It does **not**:
 - run: npx packsmoke . --json
 ```
 
+Requires Node.js >= 22 and npm >= 11.
+
 ## Limitations
 
 - Does not perform full `exports` condition analysis (use [publint](https://github.com/bluwy/publint) for that)
 - Does not validate ESM/CJS compatibility across environments
 - Does not scan file contents for secrets (only filenames)
 - Does not execute installed binaries
-- Lifecycle scripts are disabled by default (see Safety Model)
+- Requires npm >= 11 (see Safety Model)
 
 ## Roadmap
 
