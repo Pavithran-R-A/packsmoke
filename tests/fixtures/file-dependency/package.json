@@ -1,0 +1,11 @@
+{
+  "name": "@packsmoke-fixtures/file-dependency",
+  "version": "1.0.0",
+  "description": "Fixture with file: dependency (not self)",
+  "type": "module",
+  "main": "./index.js",
+  "dependencies": {
+    "some-local-pkg": "file:../some-local-pkg"
+  },
+  "license": "MIT"
+}

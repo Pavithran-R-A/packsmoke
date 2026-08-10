@@ -1,0 +1,55 @@
+{
+  "name": "packsmoke",
+  "version": "0.1.0",
+  "description": "Test the npm package users will actually install, not just the code in your repository.",
+  "type": "module",
+  "bin": {
+    "packsmoke": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Pavithran-R-A/packsmoke.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Pavithran-R-A/packsmoke/issues"
+  },
+  "homepage": "https://github.com/Pavithran-R-A/packsmoke#readme",
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc",
+    "dev": "tsc --watch",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "npm",
+    "package",
+    "pack",
+    "tarball",
+    "cli",
+    "smoke-test",
+    "validation",
+    "release"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.29.0",
+    "@types/node": "^22.15.3",
+    "eslint": "^9.29.0",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.34.1",
+    "vitest": "^3.2.4"
+  }
+}

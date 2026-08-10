@@ -1,0 +1,11 @@
+{
+  "name": "@packsmoke-fixtures/self-file-dependency",
+  "version": "1.0.0",
+  "description": "Fixture with self-referencing file: dependency",
+  "type": "module",
+  "main": "./index.js",
+  "dependencies": {
+    "@packsmoke-fixtures/self-file-dependency": "file:pack-smoke-1.0.0.tgz"
+  },
+  "license": "MIT"
+}

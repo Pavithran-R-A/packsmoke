@@ -1,0 +1,12 @@
+{
+  "name": "@packsmoke-fixtures/good-cli",
+  "version": "1.0.0",
+  "description": "A valid CLI fixture for PackSmoke testing",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "good-cli": "./dist/cli.js"
+  },
+  "license": "MIT"
+}

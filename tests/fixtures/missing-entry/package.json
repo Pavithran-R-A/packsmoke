@@ -1,0 +1,8 @@
+{
+  "name": "@packsmoke-fixtures/missing-entry",
+  "version": "1.0.0",
+  "description": "Fixture with main declared but file missing",
+  "type": "module",
+  "main": "./dist/missing.js",
+  "license": "MIT"
+}

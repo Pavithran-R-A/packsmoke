@@ -1,0 +1,9 @@
+{
+  "name": "@packsmoke-fixtures/sensitive-file",
+  "version": "1.0.0",
+  "description": "Fixture with sensitive files that should not be packed",
+  "type": "module",
+  "main": "./index.js",
+  "files": ["index.js", ".env"],
+  "license": "MIT"
+}

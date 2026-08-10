@@ -1,0 +1,9 @@
+{
+  "name": "@packsmoke-fixtures/missing-types",
+  "version": "1.0.0",
+  "description": "Fixture with types declared but file missing",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/missing.d.ts",
+  "license": "MIT"
+}

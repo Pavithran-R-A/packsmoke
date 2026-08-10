@@ -1,0 +1,11 @@
+{
+  "name": "@packsmoke-fixtures/missing-bin",
+  "version": "1.0.0",
+  "description": "Fixture with bin declared but target missing",
+  "type": "module",
+  "main": "./dist/index.js",
+  "bin": {
+    "missing-bin": "./dist/cli.js"
+  },
+  "license": "MIT"
+}

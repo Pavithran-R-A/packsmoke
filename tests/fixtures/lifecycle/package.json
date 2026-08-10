@@ -1,0 +1,12 @@
+{
+  "name": "@packsmoke-fixtures/lifecycle",
+  "version": "1.0.0",
+  "description": "Fixture with lifecycle scripts that create sentinel files",
+  "type": "module",
+  "main": "./dist/index.js",
+  "license": "MIT",
+  "scripts": {
+    "prepack": "echo prepack sentinel > prepack-sentinel.txt",
+    "postinstall": "echo install sentinel > postinstall-sentinel.txt"
+  }
+}
