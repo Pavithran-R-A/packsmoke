@@ -1,0 +1,73 @@
+name: Temporary Lunara APK build
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  lunara-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out Lunara upstream
+        uses: actions/checkout@v4
+        with:
+          repository: Blueturboguy07/lunara
+          ref: f78ed661c27311e3e2105076ee67a529068669dd
+          path: lunara
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+          run_install: false
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK 36
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager 'platforms;android-36' 'build-tools;36.0.0' 'platform-tools'
+
+      - name: Install Lunara dependencies
+        working-directory: lunara
+        run: pnpm install --frozen-lockfile
+
+      - name: Sync Capacitor Android project
+        working-directory: lunara
+        run: pnpm --filter @lunara/app native:sync
+
+      - name: Build installable debug APK
+        working-directory: lunara/app/android
+        run: chmod +x gradlew && ./gradlew --no-daemon assembleDebug
+
+      - name: Prepare APK and checksum
+        run: |
+          cp lunara/app/android/app/build/outputs/apk/debug/app-debug.apk Lunara-f78ed661-debug.apk
+          sha256sum Lunara-f78ed661-debug.apk > Lunara-f78ed661-debug.apk.sha256
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Lunara-Android-APK
+          path: |
+            Lunara-f78ed661-debug.apk
+            Lunara-f78ed661-debug.apk.sha256
+          if-no-files-found: error
+          retention-days: 1
